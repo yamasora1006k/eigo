@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チャンク英語リーダー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📖 チャンク英語リーダー</h1>
+            <p class="subtitle">英文をチャンクごとに読んで、効率的に学習しよう</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0 / 0</span>
+        </div>
+
+        <main class="reader-container">
+            <!-- ページ画像 -->
+            <div class="page-image-container">
+                <img src="assets/1.png" alt="Page 1" class="page-image" id="pageImage">
+                <div class="page-indicator" id="pageIndicator">P1 - チャンク 1/2</div>
+            </div>
+
+            <div class="chunk-card" id="chunkCard">
+                <div class="chunk-english" id="chunkEnglish">
+                    <!-- 英語チャンク -->
+                </div>
+                <div class="speak-controls">
+                    <button class="speak-btn" id="speakBtn" title="読み上げる">
+                        <svg class="speak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                        </svg>
+                        <span class="speak-text">読み上げる</span>
+                    </button>
+                    <button class="auto-play-btn" id="autoPlayBtn" title="自動再生">
+                        <svg class="auto-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5,3 19,12 5,21" />
+                        </svg>
+                        <span>自動再生</span>
+                    </button>
+                    <div class="speed-control">
+                        <select id="speedSelect" class="speed-select" title="再生速度">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1.0" selected>1.0x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="1.75">1.75x</option>
+                            <option value="2.0">2.0x</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chunk-divider"></div>
+                <div class="chunk-japanese" id="chunkJapanese">
+                    <!-- 日本語訳 -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="prevBtn" disabled>
+                    <span class="btn-icon">←</span>
+                    前へ
+                </button>
+                <button class="btn btn-primary" id="nextBtn">
+                    次へ
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <div class="keyboard-hint">
+                <span>キーボード: ← → で移動 | S で読み上げ | P で自動再生</span>
+            </div>
+        </main>
+
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="chunkMode">チャンクモード</button>
+            <button class="mode-btn" id="fullMode">全文表示</button>
+        </div>
+
+        <div class="full-text-container hidden" id="fullTextContainer">
+            <!-- 全文表示エリア -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
